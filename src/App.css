@@ -1,0 +1,333 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  position: relative;
+}
+
+.confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.balloonLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Balloon */
+.balloon {
+  position: absolute;
+  bottom: -160px;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,0.35));
+  opacity: 0.9;
+}
+
+.balloonBody {
+  width: 100%;
+  height: 100%;
+  border-radius: 60% 60% 55% 55%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.65), rgba(255,255,255,0.0) 22%),
+              linear-gradient(180deg, var(--balloonA), var(--balloonB));
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.balloonKnot {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 14px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.0)),
+              linear-gradient(180deg, var(--balloonB), var(--balloonA));
+  border-radius: 2px 2px 8px 8px;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.balloonString {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  width: 2px;
+  height: 160px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0));
+  opacity: 0.65;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-2deg);
+  }
+  30% {
+    transform: translateX(calc(var(--drift) * 0.5)) translateY(-35vh) rotate(2deg);
+  }
+  60% {
+    transform: translateX(var(--drift)) translateY(-70vh) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(calc(var(--drift) * 1.2)) translateY(-120vh) rotate(1deg);
+  }
+}
+
+/* Card */
+.card {
+  /* Reduced from 720px to 540px for a more compact feel */
+  width: min(540px, 92vw); 
+  position: relative;
+  z-index: 3;
+  border-radius: 22px;
+  /* Slightly tighter padding */
+  padding: 22px 20px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  /* Ensure it doesn't touch the very top/bottom of the viewport */
+  margin: auto;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.18);
+  background: linear-gradient(90deg, rgba(139,92,246,0.18), rgba(255,79,216,0.10));
+}
+
+.title {
+  margin: 14px 0 8px;
+  font-size: clamp(34px, 4.8vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  background: linear-gradient(90deg, var(--purple-1), var(--purple-2), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 18px rgba(192,132,252,0.18);
+}
+
+.titleTop {
+  display: block;
+}
+
+.titleBottom {
+  display: block;
+  margin-top: 6px;
+}
+
+.subtitle {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.divider {
+  height: 1px;
+  margin: 14px 0 18px;
+  background: linear-gradient(90deg, transparent, rgba(192,132,252,0.40), rgba(255,79,216,0.26), transparent);
+}
+
+.controls .label {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.18);
+  color: rgba(255,255,255,0.92);
+  outline: none;
+}
+
+.input:focus {
+  border-color: rgba(192,132,252,0.55);
+  box-shadow: 0 0 0 4px rgba(139,92,246,0.18);
+}
+
+.button {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: linear-gradient(90deg, rgba(91,44,255,0.75), rgba(139,92,246,0.72), rgba(255,79,216,0.55));
+  color: rgba(255,255,255,0.95);
+  cursor: pointer;
+  transition: transform 0.06s ease, filter 0.2s ease;
+  font-weight: 600;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:hover {
+  filter: brightness(1.06);
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.68);
+}
+
+.footer {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: rgba(255,255,255,0.62);
+  font-size: 12px;
+}
+
+.dot {
+  opacity: 0.6;
+}
+
+.textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.18);
+  color: rgba(255,255,255,0.92);
+  outline: none;
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.textarea:focus {
+  border-color: rgba(192,132,252,0.55);
+  box-shadow: 0 0 0 4px rgba(139,92,246,0.18);
+}
+
+.endRow {
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.button.ghost {
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.button.ghost:hover {
+  filter: brightness(1.08);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.1);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.headerPic {
+  width: clamp(84px, 14vw, 140px);
+  height: clamp(84px, 14vw, 140px);
+  border-radius: 18px;
+  object-fit: cover;
+
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.18);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+@media (max-width: 420px) {
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerPic {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* --- Mobile responsiveness improvements --- */
+
+.card {
+  padding: clamp(16px, 4.2vw, 26px);
+}
+
+@media (max-width: 430px) {
+  .card {
+    padding: 18px 16px;
+    width: 94vw;
+  }
+
+  .title {
+    font-size: 32px;
+    margin: 10px 0 6px;
+  }
+
+  .headerPic {
+    width: 100px;
+    height: 100px;
+  }
+
+  .textarea {
+    min-height: 110px;
+    font-size: 15px;
+  }
+
+  .button {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .headerRow {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .endRow .button {
+    flex: 1 1 100%;
+  }
+}
